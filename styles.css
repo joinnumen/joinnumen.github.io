@@ -69,6 +69,8 @@ a {
 .hero__video {
   object-fit: cover;
   object-position: 58% center;
+  filter: saturate(0.72) contrast(0.92);
+  transform: scale(1.015);
 }
 
 .hero__shade {
@@ -227,9 +229,10 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-.problem {
+.build {
   padding: clamp(90px, 10vw, 150px) 0;
-  background: var(--paper);
+  background: var(--ink);
+  color: var(--paper-bright);
 }
 
 .section-heading {
@@ -253,30 +256,30 @@ a:focus-visible {
   font-size: clamp(1.05rem, 1.55vw, 1.35rem);
 }
 
-.problem-list {
+.build-list {
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(255, 253, 247, 0.25);
   list-style: none;
 }
 
-.problem-list li {
+.build-list li {
   display: grid;
   grid-template-columns: minmax(180px, 0.8fr) minmax(0, 2.2fr);
   gap: 48px;
   align-items: baseline;
   padding: 28px 0 32px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(255, 253, 247, 0.25);
 }
 
-.problem-list span {
-  color: rgba(16, 20, 22, 0.7);
+.build-list span {
+  color: var(--signal);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
 
-.problem-list p {
+.build-list p {
   max-width: 760px;
   margin: 0;
   font-size: clamp(1.6rem, 3vw, 3rem);
@@ -387,13 +390,13 @@ a:focus-visible {
     font-size: clamp(3rem, 14vw, 4.4rem);
   }
 
-  .problem-list li {
+  .build-list li {
     grid-template-columns: 42px 1fr;
     gap: 8px;
     padding: 24px 0;
   }
 
-  .problem-list p {
+  .build-list p {
     font-size: 1.55rem;
   }
 
