@@ -333,11 +333,6 @@ a:focus-visible {
   }
 
   .header-link {
-    font-size: 0;
-  }
-
-  .header-link::before {
-    content: "Book a visit";
     font-size: 0.78rem;
   }
 
