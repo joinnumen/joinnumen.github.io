@@ -21,7 +21,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - name: Check out the site
         uses: actions/checkout@v4
@@ -43,6 +43,83 @@ jobs:
 
       - name: Publish the site
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/github-script@v9
         with:
-          timeout: 1800000
+          github-token: ${{ github.token }}
+          script: |
+            const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const artifactName = "github-pages";
+            const finalErrors = new Map([
+              ["deployment_failed", "Deployment failed."],
+              ["deployment_content_failed", "The uploaded site could not be deployed."],
+              ["deployment_cancelled", "Deployment was cancelled."],
+              ["deployment_lost", "Deployment stopped reporting its status."]
+            ]);
+
+            let artifact;
+            for (let attempt = 1; attempt <= 12; attempt += 1) {
+              const artifacts = await github.paginate(
+                github.rest.actions.listWorkflowRunArtifacts,
+                {
+                  owner,
+                  repo,
+                  run_id: context.runId,
+                  per_page: 100
+                }
+              );
+              artifact = artifacts.find(candidate => candidate.name === artifactName);
+              if (artifact) break;
+              core.info(`Waiting for the ${artifactName} artifact (${attempt}/12)...`);
+              await sleep(5000);
+            }
+
+            if (!artifact) {
+              throw new Error(`No ${artifactName} artifact was found for this release.`);
+            }
+
+            const oidcToken = await core.getIDToken();
+            const { data: deployment } = await github.request(
+              "POST /repos/{owner}/{repo}/pages/deployments",
+              {
+                owner,
+                repo,
+                artifact_id: artifact.id,
+                pages_build_version: context.sha,
+                oidc_token: oidcToken
+              }
+            );
+            const deploymentId =
+              deployment.id || deployment.status_url?.split("/").pop() || context.sha;
+
+            core.setOutput("page_url", deployment.page_url || "https://joinnumen.com/");
+            core.info(`Created Pages deployment ${deploymentId}.`);
+
+            const deadline = Date.now() + 45 * 60 * 1000;
+            while (Date.now() < deadline) {
+              await sleep(5000);
+              const { data: status } = await github.request(
+                "GET /repos/{owner}/{repo}/pages/deployments/{deployment_id}",
+                {
+                  owner,
+                  repo,
+                  deployment_id: deploymentId
+                }
+              );
+
+              if (status.status === "succeed") {
+                core.info("Pages reported a successful deployment.");
+                return;
+              }
+
+              if (finalErrors.has(status.status)) {
+                throw new Error(finalErrors.get(status.status));
+              }
+
+              core.info(`Current Pages status: ${status.status}`);
+            }
+
+            throw new Error(
+              "Pages is still processing this release after 45 minutes. The deployment was left active so GitHub can finish it."
+            );
