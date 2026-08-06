@@ -223,61 +223,21 @@ a:focus-visible {
 }
 
 .build {
-  padding: clamp(90px, 10vw, 150px) 0;
   background: var(--ink);
   color: var(--paper-bright);
 }
 
-.section-heading {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 2.2fr);
-  gap: 48px;
-  padding-bottom: clamp(80px, 10vw, 150px);
+.build__inner {
+  display: flex;
+  min-height: 78svh;
+  align-items: center;
+  padding: clamp(90px, 10vw, 150px) 0;
 }
 
-.section-heading h2,
-.booking h2 {
-  max-width: 870px;
-  margin-bottom: 28px;
+.build h2 {
+  max-width: 1050px;
+  margin: 0;
   font-size: clamp(3rem, 6.2vw, 6.3rem);
-}
-
-.section-heading > div > p,
-.booking__copy > p {
-  max-width: 680px;
-  margin: 0;
-  font-size: clamp(1.05rem, 1.55vw, 1.35rem);
-}
-
-.build-list {
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid rgba(255, 253, 247, 0.25);
-  list-style: none;
-}
-
-.build-list li {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 2.2fr);
-  gap: 48px;
-  align-items: baseline;
-  padding: 28px 0 32px;
-  border-bottom: 1px solid rgba(255, 253, 247, 0.25);
-}
-
-.build-list span {
-  color: var(--signal);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-
-.build-list p {
-  max-width: 760px;
-  margin: 0;
-  font-size: clamp(1.6rem, 3vw, 3rem);
-  letter-spacing: -0.04em;
-  line-height: 1.1;
 }
 
 .booking {
@@ -286,15 +246,19 @@ a:focus-visible {
 
 .booking__inner {
   display: grid;
-  min-height: 100svh;
-  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 2.2fr);
+  min-height: 52svh;
+  grid-template-columns: 1fr;
   grid-template-rows: 1fr auto;
-  gap: 56px 48px;
-  padding-top: clamp(90px, 10vw, 150px);
+  gap: 48px;
+  padding-top: clamp(64px, 8vw, 110px);
 }
 
 .booking__copy {
-  padding-bottom: 72px;
+  padding-bottom: clamp(64px, 8vw, 110px);
+}
+
+.booking__copy .button {
+  margin-top: 0;
 }
 
 .site-footer {
@@ -363,35 +327,22 @@ a:focus-visible {
     width: 100%;
   }
 
-  .section-heading,
   .booking__inner {
     grid-template-columns: 1fr;
     gap: 36px;
   }
 
-  .section-heading {
-    padding-bottom: 72px;
-  }
-
-  .section-heading h2,
-  .booking h2 {
+  .build h2 {
     font-size: clamp(3rem, 14vw, 4.4rem);
   }
 
-  .build-list li {
-    grid-template-columns: 42px 1fr;
-    gap: 8px;
-    padding: 24px 0;
-  }
-
-  .build-list p {
-    font-size: 1.55rem;
+  .build__inner {
+    min-height: 64svh;
   }
 
   .booking__inner {
-    display: grid;
     min-height: auto;
-    padding-top: 86px;
+    padding-top: 72px;
   }
 
   .booking__copy {
