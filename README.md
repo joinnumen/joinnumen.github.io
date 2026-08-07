@@ -1,6 +1,6 @@
 # Numen Plumbing Site
 
-The public landing page for Numen's work with plumbing companies in Durham, Raleigh, and the Triangle.
+The public landing page for Numen's work with plumbing companies.
 
 ## Local preview
 

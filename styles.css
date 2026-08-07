@@ -5,6 +5,7 @@
   --paper-bright: #fffdf7;
   --signal: #ef5b2a;
   --line: rgba(16, 20, 22, 0.2);
+  --line-light: rgba(255, 253, 247, 0.22);
   --shell: min(1320px, calc(100vw - 64px));
 }
 
@@ -18,6 +19,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--paper);
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
@@ -32,8 +34,8 @@ a {
 
 .skip-link {
   position: fixed;
-  left: 12px;
   top: 12px;
+  left: 12px;
   z-index: 20;
   padding: 10px 14px;
   background: var(--paper-bright);
@@ -75,8 +77,8 @@ a {
 
 .hero__shade {
   background:
-    linear-gradient(90deg, rgba(6, 9, 10, 0.88) 0%, rgba(6, 9, 10, 0.6) 51%, rgba(6, 9, 10, 0.25) 100%),
-    linear-gradient(0deg, rgba(6, 9, 10, 0.55) 0%, transparent 42%);
+    linear-gradient(90deg, rgba(6, 9, 10, 0.91) 0%, rgba(6, 9, 10, 0.66) 54%, rgba(6, 9, 10, 0.28) 100%),
+    linear-gradient(0deg, rgba(6, 9, 10, 0.68) 0%, transparent 48%);
 }
 
 .hero__inner {
@@ -91,6 +93,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
   padding-top: 28px;
 }
 
@@ -109,6 +112,7 @@ a {
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.03em;
+  text-align: right;
   text-underline-offset: 5px;
 }
 
@@ -118,9 +122,9 @@ a {
 }
 
 .hero__copy {
-  width: min(980px, 100%);
+  width: min(1120px, 100%);
   margin-top: auto;
-  padding: 92px 0 6.5vh;
+  padding: 96px 0 6.5vh;
 }
 
 .eyebrow {
@@ -128,6 +132,7 @@ a {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
@@ -145,19 +150,20 @@ h1,
 h2 {
   font-weight: 700;
   letter-spacing: -0.055em;
-  line-height: 0.96;
+  line-height: 0.95;
 }
 
 h1 {
-  max-width: 940px;
+  max-width: 1100px;
   margin-bottom: 34px;
-  font-size: clamp(3.35rem, 7.2vw, 7.4rem);
+  font-size: clamp(3.5rem, 7.2vw, 7.25rem);
 }
 
 .hero__intro {
-  max-width: 680px;
+  max-width: 700px;
   margin-bottom: 36px;
-  font-size: clamp(1.08rem, 1.5vw, 1.35rem);
+  color: rgba(255, 253, 247, 0.88);
+  font-size: clamp(1.05rem, 1.45vw, 1.32rem);
   line-height: 1.45;
 }
 
@@ -169,8 +175,8 @@ h1 {
 
 .hero__action p {
   margin: 0;
-  color: rgba(255, 253, 247, 0.75);
-  font-size: 0.78rem;
+  color: rgba(255, 253, 247, 0.78);
+  font-size: 0.8rem;
   line-height: 1.45;
 }
 
@@ -184,16 +190,22 @@ h1 {
   border: 2px solid transparent;
   font-size: 0.92rem;
   font-weight: 700;
+  line-height: 1.25;
   text-decoration: none;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
 .button span {
+  flex: 0 0 auto;
   font-size: 1.15em;
 }
 
+.button:active {
+  transform: translateY(1px);
+}
+
 .button--light {
-  min-width: 230px;
+  min-width: 272px;
   background: var(--paper-bright);
   color: var(--ink);
 }
@@ -205,8 +217,8 @@ h1 {
 }
 
 .button--dark {
-  min-width: 240px;
-  margin-top: 24px;
+  min-width: 320px;
+  margin-top: 30px;
   background: var(--ink);
   color: var(--paper-bright);
 }
@@ -222,22 +234,33 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-.build {
-  background: var(--ink);
-  color: var(--paper-bright);
+.software {
+  background: var(--paper);
 }
 
-.build__inner {
-  display: flex;
+.software__inner {
+  display: grid;
   min-height: 78svh;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: clamp(56px, 9vw, 140px);
   align-items: center;
-  padding: clamp(90px, 10vw, 150px) 0;
+  padding-block: clamp(92px, 10vw, 156px);
 }
 
-.build h2 {
-  max-width: 1050px;
+.software h2 {
+  max-width: 850px;
   margin: 0;
-  font-size: clamp(3rem, 6.2vw, 6.3rem);
+  font-size: clamp(3.7rem, 7vw, 7rem);
+}
+
+.software__copy > p {
+  margin-bottom: 24px;
+  font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+  line-height: 1.42;
+}
+
+.software__copy > p:last-child {
+  margin: 0;
 }
 
 .booking {
@@ -246,29 +269,36 @@ a:focus-visible {
 
 .booking__inner {
   display: grid;
-  min-height: 52svh;
-  grid-template-columns: 1fr;
+  min-height: 76svh;
   grid-template-rows: 1fr auto;
-  gap: 48px;
-  padding-top: clamp(64px, 8vw, 110px);
+  gap: 56px;
+  padding-top: clamp(82px, 10vw, 150px);
 }
 
 .booking__copy {
+  align-self: center;
   padding-bottom: clamp(64px, 8vw, 110px);
 }
 
-.booking__copy .button {
-  margin-top: 0;
+.booking__copy h2 {
+  max-width: 1050px;
+  margin: 0 0 28px;
+  font-size: clamp(4.2rem, 8.5vw, 8.7rem);
+}
+
+.booking__copy > p:not(.eyebrow) {
+  max-width: 680px;
+  margin-bottom: 0;
+  font-size: clamp(1.08rem, 1.5vw, 1.3rem);
 }
 
 .site-footer {
   display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: 0.6fr 1fr 1.5fr auto;
+  grid-template-columns: 0.6fr 1fr auto;
   gap: 28px;
   align-items: center;
   padding: 28px 0;
-  border-top: 1px solid rgba(16, 20, 22, 0.35);
+  border-top: 1px solid rgba(16, 20, 22, 0.4);
   font-size: 0.78rem;
 }
 
@@ -278,6 +308,18 @@ a:focus-visible {
 
 .site-footer a {
   text-underline-offset: 4px;
+}
+
+@media (max-width: 980px) {
+  .software__inner {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    min-height: auto;
+  }
+
+  .software__copy {
+    max-width: 680px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -290,7 +332,8 @@ a:focus-visible {
   }
 
   .header-link {
-    font-size: 0.78rem;
+    max-width: 170px;
+    font-size: 0.76rem;
   }
 
   .header-link span {
@@ -299,17 +342,24 @@ a:focus-visible {
 
   .hero__shade {
     background:
-      linear-gradient(90deg, rgba(6, 9, 10, 0.82), rgba(6, 9, 10, 0.48)),
-      linear-gradient(0deg, rgba(6, 9, 10, 0.8), transparent 70%);
+      linear-gradient(90deg, rgba(6, 9, 10, 0.88), rgba(6, 9, 10, 0.55)),
+      linear-gradient(0deg, rgba(6, 9, 10, 0.86), transparent 76%);
   }
 
   .hero__copy {
-    padding-bottom: 32px;
+    padding: 88px 0 32px;
+  }
+
+  .eyebrow {
+    margin-bottom: 18px;
+    font-size: 0.69rem;
+    letter-spacing: 0.11em;
   }
 
   h1 {
     margin-bottom: 24px;
-    font-size: clamp(3rem, 15vw, 4.6rem);
+    font-size: clamp(3rem, 13.4vw, 4rem);
+    line-height: 0.93;
   }
 
   .hero__intro {
@@ -325,34 +375,61 @@ a:focus-visible {
 
   .button {
     width: 100%;
+    min-width: 0;
   }
 
-  .booking__inner {
-    grid-template-columns: 1fr;
+  .software__inner {
+    padding-block: 78px;
+  }
+
+  .software h2 {
+    font-size: clamp(3rem, 13.4vw, 4rem);
+  }
+
+  .software__inner {
     gap: 36px;
   }
 
-  .build h2 {
-    font-size: clamp(3rem, 14vw, 4.4rem);
-  }
-
-  .build__inner {
-    min-height: 64svh;
+  .software__copy > p {
+    margin-bottom: 20px;
+    font-size: 1.05rem;
   }
 
   .booking__inner {
     min-height: auto;
-    padding-top: 72px;
+    gap: 36px;
+    padding-top: 78px;
   }
 
   .booking__copy {
-    padding-bottom: 58px;
+    padding-bottom: 64px;
+  }
+
+  .booking__copy h2 {
+    margin-bottom: 22px;
+    font-size: clamp(4rem, 19vw, 5.4rem);
+  }
+
+  .button--dark {
+    margin-top: 24px;
   }
 
   .site-footer {
     grid-template-columns: 1fr;
     gap: 10px;
     padding: 22px 0 28px;
+  }
+}
+
+@media (max-width: 420px) {
+  .button {
+    gap: 16px;
+    padding-inline: 17px;
+    font-size: 0.86rem;
+  }
+
+  .booking__copy h2 {
+    font-size: 18vw;
   }
 }
 
@@ -363,5 +440,9 @@ a:focus-visible {
 
   .button {
     transition: none;
+  }
+
+  .button:active {
+    transform: none;
   }
 }
