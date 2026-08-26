@@ -76,8 +76,6 @@ a {
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 28px;
   padding-top: 28px;
 }
 
@@ -87,24 +85,6 @@ a {
   letter-spacing: 0.12em;
   text-decoration: none;
   text-transform: uppercase;
-}
-
-.contact-link,
-.primary-link {
-  font-weight: 700;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-}
-
-.contact-link {
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-}
-
-.contact-link span,
-.primary-link span {
-  display: inline-block;
-  margin-left: 6px;
 }
 
 .hero {
@@ -153,28 +133,6 @@ h1 {
   color: rgba(240, 242, 234, 0.78);
   font-size: clamp(1.1rem, 1.55vw, 1.42rem);
   line-height: 1.45;
-}
-
-.primary-link {
-  display: inline-flex;
-  min-height: 52px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  padding: 13px 17px;
-  background: var(--acid);
-  color: var(--ink);
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
-}
-
-.primary-link:hover {
-  background: var(--paper);
-}
-
-.primary-link:active {
-  transform: translateY(1px);
 }
 
 a:focus-visible {
@@ -346,10 +304,6 @@ a:focus-visible {
     padding-top: 20px;
   }
 
-  .contact-link {
-    font-size: 0.75rem;
-  }
-
   .hero {
     min-height: calc(100svh - 48px);
     align-items: start;
@@ -374,11 +328,6 @@ a:focus-visible {
     font-size: 1rem;
   }
 
-  .primary-link {
-    width: 100%;
-    font-size: 0.84rem;
-  }
-
   .model-field {
     right: -48%;
     bottom: -12%;
@@ -398,13 +347,5 @@ a:focus-visible {
 
   .model-field::before {
     animation: none;
-  }
-
-  .primary-link {
-    transition: none;
-  }
-
-  .primary-link:active {
-    transform: none;
   }
 }
