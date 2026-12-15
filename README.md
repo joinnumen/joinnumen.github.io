@@ -1,11 +1,5 @@
-# Numen Site
+# Numen
 
-The public landing page for Numen's work with research labs and scientific foundation models.
+The public landing page for Numen’s global partnerships. GitHub Pages serves the root of this repository at https://joinnumen.com/. No JavaScript, package installation or build step is needed.
 
-## Local preview
-
-Serve this folder with any static file server. There is no build step or package install.
-
-## Publishing
-
-GitHub Pages publishes the source repository and the separate Pages repository connects `joinnumen.com`.
+Preview locally with `python3 -m http.server 8000` in this directory. The two contact links open an email draft. The private introduction notice describes the referral policy and does not gate the site.
