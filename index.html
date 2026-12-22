@@ -18,8 +18,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Numen — The right partner changes what’s possible. Two interlocking metal links. New clients by referral only.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css?v=contact-1">
-  <script defer src="contact.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=contact-2">
+  <script defer src="contact.js?v=3"></script>
 </head>
 <body>
   <div class="landing">
@@ -37,6 +37,7 @@
       </div>
     </main>
   </div>
+  <p class="contact-status" role="status"></p>
   <dialog id="contact" aria-labelledby="contact-title">
     <div class="contact-panel">
       <button class="dismiss" type="button" aria-label="Close contact form">
@@ -56,12 +57,13 @@
           <label>Message
             <textarea name="message" rows="3" required maxlength="5000"></textarea>
           </label>
-          <p class="send-error" role="alert" hidden>We couldn’t confirm delivery. Please try again or email <a href="mailto:daniel@joinnumen.com">daniel@joinnumen.com</a>.</p>
+          <p class="send-error" role="alert" hidden>We couldn’t confirm delivery. Your draft is still here. You can also email <a href="mailto:daniel@joinnumen.com">daniel@joinnumen.com</a>.</p>
           <button class="send" type="submit">
             <span>Send message</span>
             <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
           </button>
         </fieldset>
+        <p class="waiting" role="status" hidden>You can close this form while your message sends.</p>
         <p class="relay">Email delivery by <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a></p>
       </form>
       <p class="sent" role="status" tabindex="-1" hidden>Thank you. Your message has been sent.</p>

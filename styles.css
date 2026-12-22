@@ -245,3 +245,17 @@ html:has(#contact[open]) { overflow: hidden; }
 .relay { text-align: center; font-size: .75rem; color: #635d57; margin-top: 1rem; }
 .send-error { font-size: .9375rem; line-height: 1.45; color: #832f1b; overflow-wrap: anywhere; }
 .sent { margin-bottom: 1rem; font-size: 1.125rem; line-height: 1.45; outline: none; }
+.waiting { margin-top: 1rem; font-size: .9rem; line-height: 1.4; }
+.contact-status:not(:empty) {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 max(1rem, env(safe-area-inset-bottom));
+  margin: auto;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  background: var(--ink);
+  color: var(--paper);
+  padding: .85rem 1.2rem;
+  font-size: .9375rem;
+  pointer-events: none;
+}

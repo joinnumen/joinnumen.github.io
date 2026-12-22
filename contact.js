@@ -7,6 +7,15 @@
   const label = form.querySelector('.send span');
   const error = form.querySelector('.send-error');
   const sent = dialog.querySelector('.sent');
+  const waiting = form.querySelector('.waiting');
+  const status = document.querySelector('.contact-status');
+  let statusTimer;
+
+  function announce(text, duration) {
+    clearTimeout(statusTimer);
+    status.textContent = text;
+    if (duration) statusTimer = setTimeout(() => { status.textContent = ''; }, duration);
+  }
 
   // Keep the email links usable if the dialog or script is unavailable.
   for (const link of document.querySelectorAll('[data-contact]')) {
@@ -14,6 +23,7 @@
     link.setAttribute('aria-controls', dialog.id);
     link.addEventListener('click', event => {
       event.preventDefault();
+      announce('');
       dialog.showModal();
     });
   }
@@ -22,6 +32,7 @@
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    if (fields.disabled) announce('Sending your message…');
     form.hidden = false;
     sent.hidden = true;
   });
@@ -46,13 +57,14 @@
     fields.disabled = true;
     label.textContent = 'Sending…';
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 45000);
-    const waiting = setTimeout(() => { label.textContent = 'Still sending…'; }, 8000);
+    const timer = setTimeout(() => controller.abort(), 135000);
+    const progress = setTimeout(() => { waiting.hidden = false; }, 5000);
     try {
       const response = await fetch(form.action, {
         method: 'POST',
         body: JSON.stringify(Object.fromEntries(data)),
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        keepalive: true,
         signal: controller.signal
       });
       if (!response.ok) throw new Error();
@@ -64,13 +76,17 @@
         form.hidden = true;
         sent.hidden = false;
         sent.focus();
+      } else {
+        announce('Your message has been sent.', 8000);
       }
     } catch {
       error.hidden = false;
       if (dialog.open) error.scrollIntoView({ block: 'nearest' });
+      else announce('Delivery unconfirmed. Open Contact to see your draft.', 12000);
     } finally {
       clearTimeout(timer);
-      clearTimeout(waiting);
+      clearTimeout(progress);
+      waiting.hidden = true;
       fields.disabled = false;
       label.textContent = 'Send message';
     }
