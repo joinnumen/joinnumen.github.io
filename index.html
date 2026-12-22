@@ -18,23 +18,54 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Numen — The right partner changes what’s possible. Two interlocking metal links. New clients by referral only.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css?v=partnerships-1">
+  <link rel="stylesheet" href="styles.css?v=contact-1">
+  <script defer src="contact.js?v=1"></script>
 </head>
 <body>
   <div class="landing">
     <header>
       <a href="/" aria-label="Numen home"><img class="wordmark" src="assets/numen.svg" width="187" height="44" alt="Numen"></a>
-      <a class="contact" href="mailto:daniel@joinnumen.com?subject=Numen%20%E2%80%94%20Private%20introduction" aria-describedby="intro">Contact <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></a>
+      <a class="contact" data-contact href="mailto:daniel@joinnumen.com" aria-describedby="intro">Contact <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></a>
     </header>
     <main>
       <h1>The right partner<br>changes what’s<br><em>possible.</em></h1>
       <img class="sculpture" src="assets/interlocked.webp" width="1254" height="1254" alt="" fetchpriority="high">
       <p class="statement">Numen identifies and develops global partnerships between ambitious people and emerging technologies.</p>
       <div class="invitation">
-        <a class="conversation" href="mailto:daniel@joinnumen.com?subject=Numen%20%E2%80%94%20Private%20introduction" aria-describedby="intro">Start a conversation <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></a>
+        <a class="conversation" data-contact href="mailto:daniel@joinnumen.com" aria-describedby="intro">Start a conversation <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></a>
         <p id="intro">New clients by referral only.</p>
       </div>
     </main>
   </div>
+  <dialog id="contact" aria-labelledby="contact-title">
+    <div class="contact-panel">
+      <button class="dismiss" type="button" aria-label="Close contact form">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <h2 id="contact-title">Get in <em>touch.</em></h2>
+      <form method="post" action="https://formsubmit.co/ajax/daniel@joinnumen.com">
+        <input type="hidden" name="_subject" value="Numen website inquiry">
+        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+        <fieldset>
+          <label>Name
+            <input name="name" autocomplete="name" required maxlength="120" autofocus>
+          </label>
+          <label>Email
+            <input type="email" name="email" autocomplete="email" required maxlength="254">
+          </label>
+          <label>Message
+            <textarea name="message" rows="3" required maxlength="5000"></textarea>
+          </label>
+          <p class="send-error" role="alert" hidden>We couldn’t confirm delivery. Please try again or email <a href="mailto:daniel@joinnumen.com">daniel@joinnumen.com</a>.</p>
+          <button class="send" type="submit">
+            <span>Send message</span>
+            <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </fieldset>
+        <p class="relay">Email delivery by <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a></p>
+      </form>
+      <p class="sent" role="status" tabindex="-1" hidden>Thank you. Your message has been sent.</p>
+    </div>
+  </dialog>
 </body>
 </html>
