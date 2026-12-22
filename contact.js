@@ -46,16 +46,18 @@
     fields.disabled = true;
     label.textContent = 'Sending…';
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
+    const timer = setTimeout(() => controller.abort(), 45000);
+    const waiting = setTimeout(() => { label.textContent = 'Still sending…'; }, 8000);
     try {
       const response = await fetch(form.action, {
         method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(data)),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         signal: controller.signal
       });
+      if (!response.ok) throw new Error();
       const result = await response.json();
-      if (!response.ok || ![true, 'true'].includes(result.success)) throw new Error();
+      if (![true, 'true'].includes(result.success)) throw new Error();
 
       form.reset();
       if (dialog.open) {
@@ -68,6 +70,7 @@
       if (dialog.open) error.scrollIntoView({ block: 'nearest' });
     } finally {
       clearTimeout(timer);
+      clearTimeout(waiting);
       fields.disabled = false;
       label.textContent = 'Send message';
     }
